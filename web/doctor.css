@@ -1,0 +1,311 @@
+#comfyui-doctor-panel {
+  position: fixed;
+  top: 80px;
+  right: 40px;
+  width: 420px;
+  max-height: 70vh;
+  background: #1f1f1f;
+  color: #fff;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000000;
+  overflow: hidden;
+}
+
+#comfyui-doctor-panel.open {
+  display: flex;
+}
+
+#comfyui-doctor-panel .doctor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#comfyui-doctor-panel .doctor-pro-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2b2b2b;
+  border-radius: 999px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+#comfyui-doctor-panel .doctor-pro-toggle input {
+  display: none;
+}
+
+#comfyui-doctor-panel .doctor-pro-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ff2d55;
+}
+
+#comfyui-doctor-panel .doctor-pro-slider {
+  width: 28px;
+  height: 16px;
+  background: #444;
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+#comfyui-doctor-panel .doctor-pro-slider::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease;
+}
+
+#comfyui-doctor-panel .doctor-pro-toggle input:checked + .doctor-pro-slider {
+  background: #ff2d55;
+}
+
+#comfyui-doctor-panel .doctor-pro-toggle input:checked + .doctor-pro-slider::after {
+  transform: translateX(12px);
+}
+
+#comfyui-doctor-panel .doctor-header button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#comfyui-doctor-panel .doctor-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#comfyui-doctor-panel #comfyui-doctor-pro-action-row {
+  flex-shrink: 0;
+}
+
+#comfyui-doctor-panel .doctor-pro-actions {
+  display: none;
+}
+
+#comfyui-doctor-panel .doctor-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#comfyui-doctor-panel .doctor-dev {
+  display: none;
+  gap: 6px;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+}
+
+#comfyui-doctor-panel .doctor-dev-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#comfyui-doctor-panel .doctor-dev-toggle input {
+  display: none;
+}
+
+#comfyui-doctor-panel .doctor-dev-slider {
+  width: 28px;
+  height: 16px;
+  background: #444;
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+#comfyui-doctor-panel .doctor-dev-slider::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease;
+}
+
+#comfyui-doctor-panel .doctor-dev-toggle input:checked + .doctor-dev-slider {
+  background: #2dd4ff;
+}
+
+#comfyui-doctor-panel .doctor-dev-toggle input:checked + .doctor-dev-slider::after {
+  transform: translateX(12px);
+}
+
+#comfyui-doctor-panel .doctor-dev-body {
+  display: none;
+  gap: 6px;
+}
+
+#comfyui-doctor-panel .doctor-dev-body input {
+  background: #101010;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #fff;
+  padding: 6px;
+}
+
+#comfyui-doctor-panel .doctor-dev-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#comfyui-doctor-panel .doctor-progress {
+  position: relative;
+  height: 20px;
+  background: #2a2a2a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #3a3a3a;
+  display: none;
+  align-items: center;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-height: 20px;
+}
+
+#comfyui-doctor-panel .doctor-progress.visible {
+  display: flex;
+}
+
+#comfyui-doctor-panel .doctor-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff2d55, #ff6b81);
+  transition: width 0.2s ease;
+}
+
+#comfyui-doctor-panel .doctor-progress-label {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  text-align: center;
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#comfyui-doctor-panel button {
+  background: #2d2d2d;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#comfyui-doctor-panel button:hover {
+  background: #3b3b3b;
+}
+
+#comfyui-doctor-panel pre {
+  background: #111;
+  border: 1px solid #333;
+  padding: 8px;
+  border-radius: 4px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#comfyui-doctor-panel .doctor-pro-details {
+  display: grid;
+  gap: 6px;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+#comfyui-doctor-panel .doctor-pro-label {
+  font-size: 11px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+#comfyui-doctor-panel .doctor-pro-structure ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+
+#comfyui-doctor-panel .doctor-pro-structure li {
+  padding: 2px 0;
+  color: #ddd;
+}
+
+#comfyui-doctor-panel .doctor-pro-current {
+  font-weight: 600;
+  color: #ffcad4;
+}
+
+.doctor-topbar-button {
+  margin-left: 8px;
+}
+
+.comfyui-doctor-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  font-size: 22px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #ff2d55;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.comfyui-doctor-fab:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+}
